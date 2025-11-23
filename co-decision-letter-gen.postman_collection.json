@@ -1,0 +1,388 @@
+{
+	"info": {
+		"_postman_id": "63af1c69-47ce-4b07-a4d1-01b1da2f73c1",
+		"name": "co-decision-letter-gen",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "8324560"
+	},
+	"item": [
+		{
+			"name": "get-all-borrowers",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "X-SLA-Tier",
+						"value": "bronze",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8001/borrower-helper-service/borrowers",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8001",
+					"path": [
+						"borrower-helper-service",
+						"borrowers"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get-borrower",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "X-SLA-Tier",
+						"value": "bronze",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8001/borrower-helper-service/borrower/b5bd8f01-c4fa-458b-8dd9-c4392628b4d3",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8001",
+					"path": [
+						"borrower-helper-service",
+						"borrower",
+						"b5bd8f01-c4fa-458b-8dd9-c4392628b4d3"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get-all-underwriters",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "",
+						"value": "",
+						"type": "text",
+						"disabled": true
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8006/underwriter-helper-service/underwriters",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8006",
+					"path": [
+						"underwriter-helper-service",
+						"underwriters"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "create-borrower",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "",
+						"value": "",
+						"type": "text",
+						"disabled": true
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"full_name\": \"ksh test\",\n    \"email\" : \"abc@abc.com\",\n    \"password\" : \"abc\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8001/borrower-helper-service/borrower",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8001",
+					"path": [
+						"borrower-helper-service",
+						"borrower"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "create-underwriter",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "",
+						"value": "",
+						"type": "text",
+						"disabled": true
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"full_name\": \"Admin Underwriter\",\n    \"email\" : \"admin@test.com\",\n    \"password\" : \"admin\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8006/underwriter-helper-service/underwriter",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8006",
+					"path": [
+						"underwriter-helper-service",
+						"underwriter"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "send-application",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": "/Users/kishorehebbar/projects/co-decision-letter-gen/sample_mortgage_loan.docx"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:8001/borrower-helper-service/borrower/borrower1@example.com/check-eligibility",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8001",
+					"path": [
+						"borrower-helper-service",
+						"borrower",
+						"borrower1@example.com",
+						"check-eligibility"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "explain-application-decision",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "",
+						"value": "",
+						"type": "text",
+						"disabled": true
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8006/underwriter-helper-service/application-explanation/borrower/c005216b-8fea-438b-bb8e-8215c5e1ba60",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8006",
+					"path": [
+						"underwriter-helper-service",
+						"application-explanation",
+						"borrower",
+						"c005216b-8fea-438b-bb8e-8215c5e1ba60"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update-decision",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-SLA-Tier",
+						"value": "bronze",
+						"type": "text",
+						"disabled": true
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"underwriter_id\": \"1982e08e-9b41-4667-9f17-1640e9f68674\",\n    \"borrower_id\": \"b5bd8f01-c4fa-458b-8dd9-c4392628b4d3\",\n    \"new_status\": \"approved\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8006/underwriter-helper-service/manual-decision-update",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8006",
+					"path": [
+						"underwriter-helper-service",
+						"manual-decision-update"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "request-ml-training",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-underwriter-id",
+						"value": "1982e08e-9b41-4667-9f17-1640e9f68674",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8006/underwriter-helper-service/request-ml-training",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8006",
+					"path": [
+						"underwriter-helper-service",
+						"request-ml-training"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete-user-applications",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "",
+						"value": "",
+						"type": "text",
+						"disabled": true
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8006/underwriter-helper-service/application/borrower/21abbede-6f7b-46e8-8cbb-863d867ae5dd",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8006",
+					"path": [
+						"underwriter-helper-service",
+						"application",
+						"borrower",
+						"21abbede-6f7b-46e8-8cbb-863d867ae5dd"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "generate_explanation_letter",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-underwriter-id",
+						"value": "16acf72b-9ac7-46fe-9c0c-356105d888bb",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8006/underwriter-helper-service/generate-decision-letter/c005216b-8fea-438b-bb8e-8215c5e1ba60",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8006",
+					"path": [
+						"underwriter-helper-service",
+						"generate-decision-letter",
+						"c005216b-8fea-438b-bb8e-8215c5e1ba60"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "underwriter-login",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"email\": \"unrr@abc.com\",\n  \"password\": \"TES\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8006/underwriter-helper-service/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8006",
+					"path": [
+						"underwriter-helper-service",
+						"login"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
